@@ -1,10 +1,66 @@
-html<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-  <title>Unit 3 Practical</title>
+    <title>Student Information Card</title>
+
+    <style>
+
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background-color: white;
+            width: 300px;
+            padding: 20px;
+            margin: 20px;
+            border: 2px solid navy;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background-color: lightyellow;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 80%;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-  <h1>Web Development Unit 3</h1>
-  <p>This is the third practical of web development.</p>
+
+    <div class="card">
+
+        <img src="https://via.placeholder.com/120"
+             alt="Student Photo">
+
+        <h2>Priyanka Kumari</h2>
+
+        <p><b>Course:</b> BTech CSE</p>
+
+        <p><b>Specialization:</b> AI & ML</p>
+
+        <p><b>College:</b> Rungta International Skills University</p>
+
+    </div>
+
 </body>
 </html>
