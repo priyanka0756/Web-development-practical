@@ -1,10 +1,149 @@
-html<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-  <title>Unit 4 Practical</title>
+    <title>Simple Calculator</title>
+
+    <style>
+
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .calculator {
+            background-color: white;
+            width: 300px;
+            margin: auto;
+            padding: 25px;
+            border: 2px solid navy;
+            border-radius: 15px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: navy;
+            color: white;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+        h2 {
+            color: navy;
+        }
+
+    </style>
 </head>
+
 <body>
-  <h1>Web Development Unit 4</h1>
-  <p>This is the fourth practical of web development.</p>
+
+    <div class="calculator">
+
+        <h1>Simple Calculator</h1>
+
+        <input type="number" id="num1"
+        placeholder="Enter first number">
+
+        <input type="number" id="num2"
+        placeholder="Enter second number">
+
+        <br><br>
+
+        <button id="add">Addition (+)</button>
+
+        <button id="sub">Subtraction (-)</button>
+
+        <button id="mul">Multiplication (*)</button>
+
+        <button id="div">Division (/)</button>
+
+        <h2 id="result">Result:</h2>
+
+    </div>
+
+    <script>
+
+        // Get input numbers
+        function getNumbers() {
+
+            let a = Number(document.getElementById("num1").value);
+
+            let b = Number(document.getElementById("num2").value);
+
+            return [a, b];
+        }
+
+        // Addition
+        function addition() {
+
+            let [a, b] = getNumbers();
+
+            document.getElementById("result").innerHTML =
+            "Result: " + (a + b);
+        }
+
+        // Subtraction
+        function subtraction() {
+
+            let [a, b] = getNumbers();
+
+            document.getElementById("result").innerHTML =
+            "Result: " + (a - b);
+        }
+
+        // Multiplication
+        function multiplication() {
+
+            let [a, b] = getNumbers();
+
+            document.getElementById("result").innerHTML =
+            "Result: " + (a * b);
+        }
+
+        // Division
+        function division() {
+
+            let [a, b] = getNumbers();
+
+            if (b === 0) {
+
+                document.getElementById("result").innerHTML =
+                "Cannot divide by zero!";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                "Result: " + (a / b);
+            }
+        }
+
+        // Event Listeners
+        document.getElementById("add")
+        .addEventListener("click", addition);
+
+        document.getElementById("sub")
+        .addEventListener("click", subtraction);
+
+        document.getElementById("mul")
+        .addEventListener("click", multiplication);
+
+        document.getElementById("div")
+        .addEventListener("click", division);
+
+    </script>
+
 </body>
 </html>
